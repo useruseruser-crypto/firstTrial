@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.45),
+                    rgba(0,0,0,0.60)
+                ),
+                url("images.jpeg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            text-align: center;
+            padding: 50px 35px;
+            border-radius: 25px;
+
+            background: rgba(255,255,255,0.10);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255,255,255,0.25);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+        }
+
+        .tag {
+            color: #a5b4fc;
+            letter-spacing: 4px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #e2e8f0;
+            margin-bottom: 40px;
+        }
+
+        #time {
+            font-size: 65px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #a5f3fc;
+            text-shadow: 0 0 25px rgba(34,211,238,0.6);
+        }
+
+        #date {
+            font-size: 19px;
+            color: #e0e7ff;
+            margin-top: 12px;
+        }
+
+        .line {
+            width: 70px;
+            height: 4px;
+            margin: 30px auto;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #38bdf8, #c084fc);
+        }
+
+        .footer {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 480px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            #time {
+                font-size: 40px;
+            }
+
+            .container {
+                padding: 40px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="tag">✦ PERSONAL DASHBOARD ✦</div>
+
+        <h1 id="greeting">Welcome!</h1>
+
+        <p class="subtitle">
+            A new day, a new opportunity. Make it count!
+        </p>
+
+        <div id="time">00:00:00</div>
+
+        <div id="date">Loading date...</div>
+
+        <div class="line"></div>
+
+        <p>✨ Have a wonderful day ahead!</p>
+
+        <div class="footer">
+            © 2026 | Designed with HTML, CSS & JavaScript
+        </div>
+
+    </div>
+
+    <script>
+
+        function updateClock() {
+
+            let now = new Date();
+            let hour = now.getHours();
+
+            // Dynamic greeting
+            let greeting;
+
+            if (hour < 12) {
+                greeting = "Good Morning! ☀️";
+            }
+            else if (hour < 17) {
+                greeting = "Good Afternoon! 🌤️";
+            }
+            else {
+                greeting = "Good Evening! 🌙";
+            }
+
+            document.getElementById("greeting").innerHTML =
+                greeting;
+
+            // Display time
+            document.getElementById("time").innerHTML =
+                now.toLocaleTimeString('en-IN');
+
+            // Display date
+            document.getElementById("date").innerHTML =
+                now.toLocaleDateString('en-IN', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+
+        }
+
+        updateClock();
+
+        // Update every second
+        setInterval(updateClock, 1000);
+
+    </script>
+
+</body>
+</html>
