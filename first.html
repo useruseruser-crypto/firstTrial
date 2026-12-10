@@ -79,6 +79,31 @@
             margin-top: 12px;
         }
 
+        #weather {
+            margin-top: 28px;
+            padding: 18px 20px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+
+        #weather-location {
+            font-size: 14px;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        #weather-details {
+            font-size: 20px;
+            color: #f8fafc;
+        }
+
+        #weather-range {
+            font-size: 14px;
+            color: #dbeafe;
+            margin-top: 6px;
+        }
+
         .line {
             width: 70px;
             height: 4px;
@@ -124,6 +149,12 @@
         <div id="time">00:00:00</div>
 
         <div id="date">Loading date...</div>
+
+        <div id="weather" role="status" aria-live="polite">
+            <div id="weather-location">Madurai, Tamil Nadu</div>
+            <div id="weather-details">Loading weather...</div>
+            <div id="weather-range"></div>
+        </div>
 
         <div class="line"></div>
 
@@ -177,6 +208,73 @@
 
         // Update every second
         setInterval(updateClock, 1000);
+
+        const weatherCodes = {
+            0: "Clear sky",
+            1: "Mostly clear",
+            2: "Partly cloudy",
+            3: "Overcast",
+            45: "Fog",
+            48: "Rime fog",
+            51: "Light drizzle",
+            53: "Drizzle",
+            55: "Heavy drizzle",
+            56: "Light freezing drizzle",
+            57: "Freezing drizzle",
+            61: "Light rain",
+            63: "Rain",
+            65: "Heavy rain",
+            66: "Light freezing rain",
+            67: "Freezing rain",
+            71: "Light snow",
+            73: "Snow",
+            75: "Heavy snow",
+            77: "Snow grains",
+            80: "Light rain showers",
+            81: "Rain showers",
+            82: "Heavy rain showers",
+            85: "Light snow showers",
+            86: "Snow showers",
+            95: "Thunderstorm",
+            96: "Thunderstorm with hail",
+            99: "Heavy thunderstorm with hail"
+        };
+
+        async function updateWeather() {
+            const weatherDetails = document.getElementById("weather-details");
+            const weatherRange = document.getElementById("weather-range");
+
+            try {
+                const url = "https://api.open-meteo.com/v1/forecast" +
+                    "?latitude=9.9252&longitude=78.1198" +
+                    "&current=temperature_2m,weather_code" +
+                    "&daily=temperature_2m_max,temperature_2m_min" +
+                    "&timezone=Asia%2FKolkata&forecast_days=1";
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error(`Weather request failed (${response.status})`);
+                }
+
+                const data = await response.json();
+                const temperature = data.current.temperature_2m;
+                const weatherCode = data.current.weather_code;
+                const condition = weatherCodes[weatherCode] || "Weather unavailable";
+                const high = data.daily.temperature_2m_max[0];
+                const low = data.daily.temperature_2m_min[0];
+
+                weatherDetails.textContent =
+                    `${Math.round(temperature)}°C · ${condition}`;
+                weatherRange.textContent =
+                    `Today's range: ${Math.round(low)}°C – ${Math.round(high)}°C`;
+            } catch (error) {
+                weatherDetails.textContent = "Weather unavailable";
+                weatherRange.textContent = "Please check your internet connection.";
+                console.error(error);
+            }
+        }
+
+        updateWeather();
 
     </script>
 
